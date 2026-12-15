@@ -32,6 +32,27 @@ function TaskList() {
         setNewTask('');
     }
 
+    // Change task to complete or incomplete
+    function toggleTask(id) {
+        setTasks(previousTasks => previousTasks.map((task) => {
+
+            if (task.id === id) {
+                return {
+                    ...task,
+                    completed: !task.completed
+                };
+            }
+
+            return task;
+        })
+        ); 
+    }
+
+    // Delete task
+    function deleteTask(id) {
+        setTasks((previousTasks) => previousTasks.filter((task) => task.id !== id));
+    }
+
     return (
         <div>
             <h2>To-Do List</h2>

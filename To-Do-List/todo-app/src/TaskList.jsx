@@ -9,6 +9,12 @@ function TaskList() {
     //store user input
     const [newTask, setNewTask] = useState('');
 
+    // Store id of edited tasks
+    const [editTaskId, setEditTaskId] = useState(null);
+
+    // store edited task description
+    const [editedText, setEditedText] = useState('');
+
     //add new task
     function AddTask(event) {
         //prevent page refreshing
@@ -51,6 +57,31 @@ function TaskList() {
     // Delete task
     function deleteTask(id) {
         setTasks((previousTasks) => previousTasks.filter((task) => task.id !== id));
+    }
+
+    // start from 5.4 edit existing task
+    function startEditing(task) {
+        setEditTaskId(task.id);
+        setEditedText(task.text);
+    }
+
+    // save edited task
+    function saveEdit(id) {
+        if (editedText.trim() === '') {
+            return;
+        }
+
+        setTasks((previousTasks) => 
+            previousTasks.map((task) =>
+                task.id === id
+                    ? {...task, text: editedText.trim() }
+                    : task
+            )
+        );
+
+        // Exit edit mode
+        setEditTaskId(null);
+        setEditedText('');
     }
 
     return (

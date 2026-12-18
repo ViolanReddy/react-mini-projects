@@ -17,6 +17,7 @@ function TaskList() {
 
     //add new task
     function AddTask(event) {
+      
         //prevent page refreshing
         event.preventDefault();
 
@@ -32,7 +33,7 @@ function TaskList() {
             completed: false
         };
 
-        setTasks(previousTasks => [...previousTasks, tasks]);
+        setTasks(previousTasks => [...previousTasks, task]);
 
         // Clear the input
         setNewTask('');
@@ -59,7 +60,7 @@ function TaskList() {
         setTasks((previousTasks) => previousTasks.filter((task) => task.id !== id));
     }
 
-    // start from 5.4 edit existing task
+    // start editing a task
     function startEditing(task) {
         setEditTaskId(task.id);
         setEditedText(task.text);
@@ -101,10 +102,70 @@ function TaskList() {
                 + Add
             </button>
             </form>
-
+                        
             <ul>
-                {tasks.map((task) => <li key={task.id}>{task.text}</li>)}
+                {tasks.map((task) => (
+                    <li key={task.id}>
+
+                    {editTaskId === task.id ? (
+
+                        // Show input when editing
+                        <>
+                        <input
+                            type="text"
+                            value={editedText}
+                            onChange={(event) =>
+                            setEditedText(event.target.value)
+                            }
+                        />
+
+                        <button onClick={() => saveEdit(task.id)}>
+                            Save
+                        </button>
+
+                        <button onClick={() => {
+                            setEditTaskId(null);
+                            setEditedText('');
+                        }}>
+                            Cancel
+                        </button>
+                        </>
+
+                    ) : (
+
+                        // Show normal task display
+                        <>
+                        <input
+                            type="checkbox"
+                            checked={task.completed}
+                            onChange={() => toggleTask(task.id)}
+                        />
+
+                        <span
+                            style={{
+                            textDecoration: task.completed
+                                ? 'line-through'
+                                : 'none'
+                            }}
+                        >
+                            {task.text}
+                        </span>
+
+                        <button onClick={() => startEditing(task)}>
+                            Edit
+                        </button>
+
+                        <button onClick={() => deleteTask(task.id)}>
+                            Delete
+                        </button>
+                        </>
+
+                    )}
+
+                    </li>
+                ))}
             </ul>
+
         </div>
     );
     

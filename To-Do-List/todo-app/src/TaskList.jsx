@@ -15,6 +15,8 @@ function TaskList() {
     // store edited task description
     const [editedText, setEditedText] = useState('');
 
+    const [filter, setFilter] = useState('all');
+
     //add new task
     function AddTask(event) {
       
@@ -85,6 +87,19 @@ function TaskList() {
         setEditedText('');
     }
 
+    // Filter tasks
+    const filteredTasks = tasks.filter((task) => {
+        if (filter === 'active') {
+            return !task.completed;
+        }
+
+        if (filter === 'completed') {
+            return task.completed;
+        }
+
+        return true;
+    });
+
     return (
         <div>
             <h2>To-Do List</h2>
@@ -102,9 +117,17 @@ function TaskList() {
                 + Add
             </button>
             </form>
-                        
+            
+            <div>
+                <button type="button" onClick={() => setFilter('all')}>All</button>
+
+                <button type="button" onClick={() => setFilter('active')}>Active</button>
+
+                <button type="button" onClick={() => setFilter('completed')}>Completed</button>
+            </div>
+
             <ul>
-                {tasks.map((task) => (
+                {filteredTasks.map((task) => (
                     <li key={task.id}>
 
                     {editTaskId === task.id ? (

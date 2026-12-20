@@ -1,10 +1,22 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 function TaskList() {
-    const [tasks, setTasks] = useState([
-        {id: 1, text: 'Learn React', completed: false},
-        {id: 2, text: 'Practice JavaScript', completed: false}
-    ]);
+    // const [tasks, setTasks] = useState([
+    //     {id: 1, text: 'Learn React', completed: false},
+    //     {id: 2, text: 'Practice JavaScript', completed: false}
+    // ]);
+
+    //LocalStorage to load saved tasks
+    const [tasks, setTasks] = useState(() => {
+        const savedTasks = localStorage.getItem('tasks');
+
+        return savedTasks
+            ? JSON.parse(savedTasks)
+            : [
+                {id: 1, text: "Learn React", completed: false},
+                {id: 2, text: "Practise JavaScript", completed: false}
+            ]
+    });
 
     //store user input
     const [newTask, setNewTask] = useState('');
@@ -15,7 +27,13 @@ function TaskList() {
     // store edited task description
     const [editedText, setEditedText] = useState('');
 
+    // Filter through tasks
     const [filter, setFilter] = useState('all');
+
+    // save tasks when they change
+    useEffect(() => {
+        localStorage.setItem('tasks', JSON.stringify(tasks));
+    }, [tasks]);
 
     //add new task
     function AddTask(event) {

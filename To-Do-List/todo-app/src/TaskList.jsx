@@ -119,7 +119,7 @@ function TaskList() {
     });
 
     return (
-        <div>
+        <div className="task-container">
             <h2>To-Do List</h2>
 
             <form onSubmit={AddTask}>
@@ -136,7 +136,7 @@ function TaskList() {
             </button>
             </form>
             
-            <div>
+            <div className="filter-buttons">
                 <button type="button" onClick={() => setFilter('all')}>All</button>
 
                 <button type="button" onClick={() => setFilter('active')}>Active</button>

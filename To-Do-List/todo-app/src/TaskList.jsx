@@ -1,10 +1,6 @@
 import { useState, useEffect } from "react";
 
 function TaskList() {
-    // const [tasks, setTasks] = useState([
-    //     {id: 1, text: 'Learn React', completed: false},
-    //     {id: 2, text: 'Practice JavaScript', completed: false}
-    // ]);
 
     //LocalStorage to load saved tasks
     const [tasks, setTasks] = useState(() => {
@@ -118,6 +114,13 @@ function TaskList() {
         return true;
     });
 
+    // Task statistics
+    const totalTasks = tasks.length;
+
+    const completedTasks =  tasks.filter((task) => task.completed).length;
+
+    const activeTasks = totalTasks - completedTasks;
+
     return (
         <div className="task-container">
             <h2>To-Do List</h2>
@@ -136,6 +139,14 @@ function TaskList() {
             </button>
             </form>
             
+            <div className="task-stats">
+                <p>Total: {totalTasks}</p>
+
+                <p>Completed: {completedTasks}</p>
+
+                <p>Active: {activeTasks}</p>
+            </div>
+
             <div className="filter-buttons">
                 <button type="button" onClick={() => setFilter('all')}>All</button>
 
@@ -211,18 +222,5 @@ function TaskList() {
     );
     
 }
-    
-    // return (
-    //     <div>
-    //         <h2>My Tasks</h2>
-
-    //         <ul>
-    //             <li>Learn React</li>
-    //             <li>Practice JavaScript</li>
-    //             <li>Build Projects</li>
-    //         </ul>
-    //     </div>
-    // );
-
 
 export default TaskList;

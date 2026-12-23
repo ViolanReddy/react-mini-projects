@@ -135,4 +135,32 @@ li button:hover {
     li {
         flex-wrap: wrap;
     }
+
+    .task-stats {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+.task-stats {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 15px;
+    margin-bottom: 20px;
+    background-color: #f4f4ff;
+    border-radius: 8px;
+}
+
+.task-stats p {
+    font-size: 14px;
+    font-weight: bold;
+    color: #555;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 25px;
+    color: #888;
+    font-size: 15px;
 }

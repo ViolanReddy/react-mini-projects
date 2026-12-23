@@ -156,66 +156,72 @@ function TaskList() {
             </div>
 
             <ul>
-                {filteredTasks.map((task) => (
-                    <li key={task.id}>
+                {filteredTasks.length === 0 ? (
+                    <p className="empty-message">
+                        No task found. Add a task!
+                    </p>
+                ) : (
+                    filteredTasks.map((task) => (
+                        <li key={task.id}>
 
-                    {editTaskId === task.id ? (
+                        {editTaskId === task.id ? (
 
-                        // Show input when editing
-                        <>
-                        <input
-                            type="text"
-                            value={editedText}
-                            onChange={(event) =>
-                            setEditedText(event.target.value)
-                            }
-                        />
+                            // Show input when editing
+                                <>
+                                <input
+                                    type="text"
+                                    value={editedText}
+                                    onChange={(event) =>
+                                    setEditedText(event.target.value)
+                                    }
+                                />
 
-                        <button onClick={() => saveEdit(task.id)}>
-                            Save
-                        </button>
+                                <button onClick={() => saveEdit(task.id)}>
+                                    Save
+                                </button>
 
-                        <button onClick={() => {
-                            setEditTaskId(null);
-                            setEditedText('');
-                        }}>
-                            Cancel
-                        </button>
-                        </>
+                                <button onClick={() => {
+                                    setEditTaskId(null);
+                                    setEditedText('');
+                                }}>
+                                    Cancel
+                                </button>
+                                </>
 
-                    ) : (
+                            ) : (
 
-                        // Show normal task display
-                        <>
-                        <input
-                            type="checkbox"
-                            checked={task.completed}
-                            onChange={() => toggleTask(task.id)}
-                        />
+                                // Show normal task display
+                                <>
+                                <input
+                                    type="checkbox"
+                                    checked={task.completed}
+                                    onChange={() => toggleTask(task.id)}
+                                />
 
-                        <span
-                            style={{
-                            textDecoration: task.completed
-                                ? 'line-through'
-                                : 'none'
-                            }}
-                        >
-                            {task.text}
-                        </span>
+                                <span
+                                    style={{
+                                    textDecoration: task.completed
+                                        ? 'line-through'
+                                        : 'none'
+                                    }}
+                                >
+                                    {task.text}
+                                </span>
 
-                        <button onClick={() => startEditing(task)}>
-                            Edit
-                        </button>
+                                <button onClick={() => startEditing(task)}>
+                                    Edit
+                                </button>
 
-                        <button onClick={() => deleteTask(task.id)}>
-                            Delete
-                        </button>
-                        </>
+                                <button onClick={() => deleteTask(task.id)}>
+                                    Delete
+                                </button>
+                                </>
 
-                    )}
+                            )}
 
-                    </li>
-                ))}
+                            </li>
+                    ))
+                )}
             </ul>
 
         </div>

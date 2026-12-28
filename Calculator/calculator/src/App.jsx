@@ -1,4 +1,20 @@
+import { useState } from "react";
+import { calculate } from "./calculatorLogic";
+import "./App.css";
+
 function App() {
+  // store displayed number
+  const [display, setDisplay] = useState(0);
+
+  // store first number
+  const [firstNum, SetFirstNum] = useState(null);
+
+  // store operator selected
+  const [operator, SetOperator] = useState(null);
+  
+  // check if we are waiting for a second number
+  const [waitSecondNum, SetWaitSecondNum] = useState(false);
+
   const buttons = [
     "AC", "BACK", "%", "/",
     "7", "8", "9", "x",
@@ -16,7 +32,7 @@ function App() {
 
       <div className="buttons">
         {buttons.map((button, index) => (
-          <button key={index}>{button}</button>
+          <button key={index} onClick={() => console.log(button)}>{button}</button>
         ))}
       </div>
     </div>

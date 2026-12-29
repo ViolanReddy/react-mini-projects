@@ -4,16 +4,16 @@ import "./App.css";
 
 function App() {
   // store displayed number
-  const [display, setDisplay] = useState(0);
+  const [display, setDisplay] = useState("0");
 
   // store first number
-  const [firstNum, SetFirstNum] = useState(null);
+  const [firstNum, setFirstNum] = useState(null);
 
   // store operator selected
-  const [operator, SetOperator] = useState(null);
+  const [operator, setOperator] = useState(null);
   
   // check if we are waiting for a second number
-  const [waitSecondNum, SetWaitSecondNum] = useState(false);
+  const [waitSecondNum, setWaitSecondNum] = useState(false);
 
   const buttons = [
     "AC", "BACK", "%", "/",
@@ -23,16 +23,46 @@ function App() {
     "0", ".", "="
   ]
 
+  function buttonClick(button) {
+    if (!isNaN(button) && button !== "") {
+
+      if (waitSecondNum) {
+        setDisplay(button);
+        SetWaitSecondNum(false);
+      } else {
+        setDisplay(previousDisplay => 
+          previousDisplay === "0" ? button : previousDisplay + button
+        );
+      }
+    }
+    else if (["+", "-", "x", "/"].includes(button)) {
+      setFirstNum(Number(display));
+      setOperator(button);
+      setWaitSecondNum(true);
+    }
+    else if (button === "=") {
+      const secondNum = Number(display);
+
+      const result = calculate(firstNum, secondNum, operator);
+
+      setDisplay(String(result));
+
+      setFirstNum(null);
+      setOperator(null);
+      setWaitSecondNum(true);
+    }
+  }
+
   return (
     <div className="calculator">
 
       <div className="display">
-        0
+        {display}
       </div>
 
       <div className="buttons">
         {buttons.map((button, index) => (
-          <button key={index} onClick={() => console.log(button)}>{button}</button>
+          <button key={index} onClick={() => buttonClick(button)}>{button}</button>
         ))}
       </div>
     </div>

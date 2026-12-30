@@ -24,7 +24,22 @@ function App() {
   ]
 
   function buttonClick(button) {
-    if (!isNaN(button) && button !== "") {
+    if (button === "AC") {
+      setDisplay(0);
+      setFirstNum(null);
+      setOperator(null);
+      SetWaitSecondNum(false);
+    }
+    else if (button === "BACK") {
+      setDisplay(previousDisplay => {
+        if (previousDisplay.length === 1) {
+          return "0";
+        }
+        return previousDisplay.slice(0, -1);
+      });
+    }
+
+    else if (!isNaN(button) && button !== "") {
 
       if (waitSecondNum) {
         setDisplay(button);

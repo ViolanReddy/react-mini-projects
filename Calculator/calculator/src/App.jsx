@@ -39,7 +39,7 @@ function App() {
       });
     }
 
-    else if (!isNaN(button) && button !== "") {
+    if (!isNaN(button) && button !== "") {
 
       if (waitSecondNum) {
         setDisplay(button);
@@ -50,11 +50,24 @@ function App() {
         );
       }
     }
+
+    else if (button === ".") {
+      if(waitSecondNum) {
+        setDisplay("0.");
+        setWaitSecondNum(false);
+      } else {
+        setDisplay(previousDisplay => 
+          previousDisplay.includes(".") ? previousDisplay : previousDisplay + "."
+        );
+      }
+    }
+
     else if (["+", "-", "x", "/"].includes(button)) {
       setFirstNum(Number(display));
       setOperator(button);
       setWaitSecondNum(true);
     }
+
     else if (button === "=") {
       const secondNum = Number(display);
 
